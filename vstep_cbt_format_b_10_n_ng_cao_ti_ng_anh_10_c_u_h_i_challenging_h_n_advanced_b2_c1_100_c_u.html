@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSTEP CBT Format • Bộ 10 Đề Nâng Cao Tiếng Anh 10 — Câu Hỏi Challenging Hơn (Advanced B2–C1 • 100 Câu)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vstep-navy: #0F3A7D;
+      --vstep-blue: #1A56B0;
+      --vstep-sky: #EBF3FF;
+      --vstep-border: #CBD5E1;
+      --bg-app: #F1F5F9;
+      --text-main: #0F172A;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+    }
+    .vstep-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .split-container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .pane-left {
+      width: 45%;
+      min-width: 280px;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-right: 1px solid var(--vstep-border);
+    }
+    .resizer {
+      width: 8px;
+      cursor: col-resize;
+      background: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .resizer:hover, .resizer.dragging { background: #93C5FD; }
+    .resizer::after {
+      content: '';
+      width: 2px;
+      height: 36px;
+      border-radius: 2px;
+      background: #64748B;
+    }
+    .pane-right {
+      flex: 1;
+      min-width: 300px;
+      overflow-y: auto;
+      background: #F8FAFC;
+    }
+    @media (max-width: 900px) {
+      .vstep-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .split-container { flex-direction: column; overflow: visible; }
+      .pane-left { width: 100% !important; border-right: none; border-bottom: 2px solid var(--vstep-border); max-height: 44vh; }
+      .resizer { display: none; }
+      .pane-right { overflow: visible; }
+    }
+    .blank-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      border: 1.5px dashed #1A56B0;
+      background: #EFF6FF;
+      color: #1E40AF;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .blank-pill:hover { background: #DBEAFE; }
+    .blank-pill.filled { border-style: solid; background: #DBEAFE; }
+    .blank-pill.ok { border-color: #16A34A; background: #DCFCE7; color: #14532D; border-style: solid; }
+    .blank-pill.bad { border-color: #DC2626; background: #FEE2E2; color: #7F1D1D; border-style: solid; }
+    .ev-row {
+      border-radius: 10px;
+      padding: 8px 10px;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ev-row.active-ev {
+      background: #FEF9C3;
+      box-shadow: 0 0 0 2px #FACC15;
+    }
+    .q-dot {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 6px;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.12s ease;
+    }
+    .q-dot:hover { border-color: #1A56B0; color: #1A56B0; }
+    .q-dot.answered { background: #1A56B0; border-color: #1A56B0; color: #FFFFFF; }
+    .q-dot.correct { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+    .q-dot.wrong { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+    .q-dot.flagged::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 1.5px solid #FFFFFF;
+    }
+    .font-scale-sm { font-size: 13.5px; }
+    .font-scale-md { font-size: 15px; }
+    .font-scale-lg { font-size: 17px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+<div class="vstep-shell">
+  <!-- TOP VSTEP CBT HEADER -->
+  <header class="bg-[#0F3A7D] text-white px-3 sm:px-5 py-2.5 shadow-md flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-white/95 border-2 border-sky-300 flex items-center justify-center shrink-0 shadow-xs overflow-hidden" title="Doraemon Practice Pack">
+        <svg viewBox="0 0 64 64" class="w-9 h-9" aria-label="Doraemon">
+          <circle cx="32" cy="31" r="26" fill="#0096E6" stroke="#0F3A7D" stroke-width="2"/>
+          <ellipse cx="32" cy="36" rx="21" ry="19" fill="#FFFFFF"/>
+          <ellipse cx="26.5" cy="21" rx="5.5" ry="7" fill="#FFFFFF" stroke="#0F3A7D" stroke-width="1.6"/>
+          <ellipse cx="37.5" cy="21" rx="5.5" ry="7" fill="#FFFFFF" stroke="#0F3A7D" stroke-width="1.6"/>
+          <circle cx="28" cy="22" r="2.2" fill="#0F172A"/>
+          <circle cx="36" cy="22" r="2.2" fill="#0F172A"/>
+          <circle cx="28.7" cy="21.2" r="0.8" fill="#FFFFFF"/>
+          <circle cx="36.7" cy="21.2" r="0.8" fill="#FFFFFF"/>
+          <circle cx="32" cy="28" r="3.6" fill="#E53935" stroke="#0F3A7D" stroke-width="1.4"/>
+          <circle cx="30.8" cy="26.8" r="1.1" fill="#FFFFFF"/>
+          <line x1="32" y1="31.6" x2="32" y2="43.5" stroke="#0F3A7D" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M18 39 Q32 51 46 39" fill="none" stroke="#0F3A7D" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="12" y1="31" x2="22" y2="33" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="11" y1="36" x2="22" y2="36" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="12" y1="41" x2="22" y2="39" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="52" y1="31" x2="42" y2="33" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="53" y1="36" x2="42" y2="36" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="52" y1="41" x2="42" y2="39" stroke="#0F3A7D" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="16" y="51" width="32" height="5" rx="2.5" fill="#E53935" stroke="#0F3A7D" stroke-width="1.4"/>
+          <circle cx="32" cy="56" r="4.8" fill="#FFD54F" stroke="#0F3A7D" stroke-width="1.4"/>
+          <line x1="27.8" y1="55" x2="36.2" y2="55" stroke="#0F3A7D" stroke-width="1.2"/>
+          <circle cx="32" cy="57.2" r="1.1" fill="#0F3A7D"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="font-extrabold text-xs sm:text-sm tracking-wide truncate">
+          ENGLISH 10 (UNITS 3–5) • BỘ 10 ĐỀ NÂNG CAO — CÂU HỎI CHALLENGING HƠN (100 CÂU)
+        </div>
+        <div class="text-[11px] text-blue-100 truncate">
+          Advanced B2–C1 (Challenging) • Word Formation & Sentence Transformation • Giao diện VSTEP chia đôi màn hình
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <!-- Mode Toggle -->
+      <div class="flex bg-white/10 p-0.5 rounded-lg border border-white/20 text-xs font-bold">
+        <button id="modeExamBtn" class="px-2.5 py-1 rounded-md transition">Luyện hết đề</button>
+        <button id="modePracticeBtn" class="px-2.5 py-1 rounded-md transition">Luyện & giải thích ngay</button>
+      </div>
+
+      <!-- Timer Pill -->
+      <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-[#0F3A7D] font-extrabold text-xs sm:text-sm shadow-xs">
+        <span>⏱</span>
+        <span id="timerText">15:00</span>
+        <button id="timerToggleBtn" class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" title="Tạm dừng / Tiếp tục">▶</button>
+      </div>
+
+      <!-- Font Size -->
+      <div class="hidden sm:flex items-center bg-white/10 rounded-lg border border-white/20 text-xs font-bold">
+        <button id="fontDownBtn" class="px-2 py-1 hover:bg-white/15 rounded-l-lg" title="Giảm cỡ chữ">A-</button>
+        <button id="fontUpBtn" class="px-2 py-1 hover:bg-white/15 rounded-r-lg border-l border-white/20" title="Tăng cỡ chữ">A+</button>
+      </div>
+
+      <!-- Account Login -->
+      <button id="accountBtn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold flex items-center gap-1.5" title="Đăng nhập / Quản lý tài khoản lưu tiến độ">
+        <span>👤</span>
+        <span id="accountLabel" class="max-w-[96px] truncate">Đăng nhập</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="soundBtn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold flex items-center gap-1" title="Bật/tắt âm thanh Ting Ting">
+        <span id="soundIcon">🔔</span>
+        <span class="hidden md:inline" id="soundText">Ting Ting</span>
+      </button>
+
+      <!-- Submit Current Test / Reset -->
+      <button id="submitBtn" class="px-3.5 py-1.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition">
+        NỘP ĐỀ NÀY
+      </button>
+      <button id="resetBtn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold" title="Làm lại đề hiện tại">
+        ↺
+      </button>
+    </div>
+  </header>
+
+  <!-- 10 PRACTICE TEST TABS BAR -->
+  <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-3 shrink-0">
+    <div id="testTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1"></div>
+    <div id="headerStats" class="hidden md:flex items-center gap-3 text-xs font-bold text-slate-600 shrink-0 pl-2 border-l border-slate-200"></div>
+  </div>
+
+  <!-- SCORE BANNER (VISIBLE AFTER SUBMITTING CURRENT TEST) -->
+  <div id="scoreBanner" class="hidden bg-gradient-to-r from-[#EFF6FF] via-[#F0FDF4] to-[#FEFCE8] border-b-2 border-[#BFDBFE] px-4 py-3 shrink-0"></div>
+
+  <!-- MAIN VSTEP SPLIT-SCREEN BODY -->
+  <div id="splitContainer" class="split-container font-scale-md">
+    <!-- LEFT PANE: LIVE TEST SHEET + QUICK STRATEGIES -->
+    <section id="paneLeft" class="pane-left p-4 sm:p-6"></section>
+
+    <!-- DRAGGABLE SPLIT DIVIDER -->
+    <div id="resizer" class="resizer" title="Kéo để chỉnh tỉ lệ chia đôi màn hình"></div>
+
+    <!-- RIGHT PANE: INTERACTIVE INPUT CARDS & DETAILED EXPLANATIONS -->
+    <section id="paneRight" class="pane-right p-4 sm:p-6"></section>
+  </div>
+
+  <!-- BOTTOM PALETTE FOOTER -->
+  <footer class="bg-white border-t-2 border-slate-200 px-3 sm:px-5 py-2 shrink-0 z-20">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="prevTestBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700">← Đề trước</button>
+        <button id="nextTestBtn" class="px-3 py-1.5 rounded-lg bg-[#1A56B0] hover:bg-[#14438A] text-xs font-bold text-white">Đề tiếp →</button>
+      </div>
+
+      <div id="questionPalette" class="flex items-center gap-1.5 overflow-x-auto py-1 flex-1 min-w-0 justify-start"></div>
+
+      <div class="hidden xl:flex items-center gap-2.5 text-[11px] font-semibold text-slate-500 shrink-0">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#1A56B0] inline-block"></span>Đã lưu</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#16A34A] inline-block"></span>Đúng</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#DC2626] inline-block"></span>Sai</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] inline-block"></span>Cờ xem lại</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- IN-PAGE CONFIRMATION MODAL -->
+<div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+    <h3 id="modalTitle" class="font-extrabold text-lg text-slate-900 mb-1.5"></h3>
+    <p id="modalDesc" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+    <div class="flex justify-end gap-2">
+      <button id="modalCancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Hủy</button>
+      <button id="modalOk" class="px-4 py-2 rounded-xl bg-[#1A56B0] hover:bg-[#14438A] text-white text-sm font-bold">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+
+<!-- ACCOUNT / LOGIN MODAL -->
+<div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div>
+        <h3 class="font-extrabold text-lg text-[#0F3A7D]">👤 Tài khoản & Lưu tiến độ (10 Đề)</h3>
+        <p class="text-xs text-slate-500">Mỗi học sinh có bộ lưu bài làm & điểm số riêng cho cả 100 câu.</p>
+      </div>
+      <button id="closeAccountModal" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+    </div>
+
+    <div id="currentUserBox" class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs flex items-center justify-between gap-2"></div>
+
+    <div class="space-y-2.5">
+      <div class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Đăng nhập / Tạo tài khoản mới</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input id="loginNameInput" type="text" placeholder="Họ tên / Mã HS (VD: 10A1-An)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#1A56B0]" />
+        <input id="loginPinInput" type="password" maxlength="6" placeholder="PIN (tùy chọn)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#1A56B0]" />
+      </div>
+      <button id="loginSubmitBtn" class="w-full py-2.5 rounded-xl bg-[#0F3A7D] hover:bg-[#1A56B0] text-white font-extrabold text-sm transition">
+        Đăng nhập & Lưu tiến độ
+      </button>
+    </div>
+
+    <div id="savedUsersSection" class="space-y-2 hidden">
+      <div class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Tài khoản đã lưu trên máy này</div>
+      <div id="savedUsersList" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+    </div>
+
+    <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex gap-2">
+        <button id="exportProgressBtn" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold">⬇ Xuất file .JSON</button>
+        <button id="importProgressBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold">⬆ Nhập .JSON</button>
+      </div>
+      <button id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold hidden">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastArea" class="fixed top-16 right-4 z-50 pointer-events-none flex flex-col gap-2 items-end"></div>
+
+<script>
+/* =========================================================
+   1. SOUND ENGINE & ENGLISH PRONUNCIATION
+   ========================================================= */
+const SoundFX = (() => {
+  let ctx = null;
+  function getCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, offset, dur, type = 'sine', vol = 0.16) {
+    const c = getCtx();
+    if (!c || !State.soundEnabled) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, c.currentTime + offset);
+    g.gain.setValueAtTime(0.001, c.currentTime + offset);
+    g.gain.exponentialRampToValueAtTime(vol, c.currentTime + offset + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, c.currentTime + offset + dur);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(c.currentTime + offset);
+    o.stop(c.currentTime + offset + dur + 0.02);
+  }
+  return {
+    correct() {
+      tone(1046.5, 0, 0.22, 'sine', 0.18);
+      tone(1318.5, 0.08, 0.28, 'sine', 0.20);
+      tone(1568.0, 0.16, 0.34, 'triangle', 0.14);
+    },
+    wrong() {
+      tone(310, 0, 0.16, 'sawtooth', 0.14);
+      tone(295, 0, 0.16, 'triangle', 0.18);
+      tone(215, 0.14, 0.28, 'sawtooth', 0.15);
+      tone(185, 0.14, 0.30, 'triangle', 0.20);
+    },
+    click() {
+      tone(640, 0, 0.05, 'sine', 0.05);
+    },
+    fanfare() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => tone(n, i * 0.08, 0.3, 'triangle', 0.15));
+      if (typeof confetti === 'function') {
+        try { confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } }); } catch (e) {}
+      }
+    }
+  };
+})();
+
+function speakEN(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(x => /en-(GB|US)/i.test(x.lang) && /Google|Daniel|Samantha|Natural/i.test(x.name)) || voices.find(x => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* =========================================================
+   2. DATASET — 10 PRACTICE TESTS (100 QUESTIONS)
+   ========================================================= */
+const PRACTICE_TESTS = [{"id": 1, "title": "Practice Test 01", "questions": [{"localNum": 1, "globalNum": 1, "section": "wf", "sentence": "The fact that women accounted for just 8% of the festival's performers prompted an investigation into their systematic ____________________ in the industry.", "root": "REPRESENT", "answer": "underrepresentation", "answers": ["underrepresentation", "under-representation"], "note": "under- + representation: sự đại diện dưới mức tương xứng; chấp nhận under-representation.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 2, "globalNum": 2, "section": "wf", "sentence": "The engineers warned that a failed update could ____________________ alter certain components, leaving them impossible to restore to their original state.", "root": "REVERSIBLE", "answer": "irreversibly", "answers": ["irreversibly"], "note": "ir- + reversible + -ly; bổ nghĩa alter, không thể đảo ngược.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 3, "globalNum": 3, "section": "wf", "sentence": "Rather than acquiring more supplies, the centres agreed on the ____________________ of existing stocks from well-equipped branches to those facing shortages.", "root": "DISTRIBUTE", "answer": "redistribution", "answers": ["redistribution"], "note": "re- + distribution: phân phối lại; nguồn hàng có sẵn được chuyển giữa các nơi.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 4, "globalNum": 4, "section": "wf", "sentence": "Individual interpretations may differ, but the musicians must work ____________________ together for their separate parts to form a coherent whole.", "root": "HARMONY", "answer": "harmoniously", "answers": ["harmoniously"], "note": "harmonious + -ly: một cách hài hòa; bổ nghĩa work together.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 5, "globalNum": 5, "section": "wf", "sentence": "The failure of either component immediately disables the other, illustrating the ____________________ of the two systems rather than a one-way reliance.", "root": "DEPEND", "answer": "interdependence", "answers": ["interdependence"], "note": "inter- + dependence: sự phụ thuộc lẫn nhau; neither can operate independently.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 6, "globalNum": 1, "section": "st", "orig": "The singer continued to perform although she had been warned about the risk to her voice.", "keyword": "HAVING", "blankLine": "The singer continued to perform ____________________________________________ the risk to her voice.", "answer": "despite having been warned about", "answers": ["The singer continued to perform despite having been warned about the risk to her voice.", "despite having been warned about"], "wordCount": "5 từ", "extended": true, "fullSentence": "The singer continued to perform despite having been warned about the risk to her voice.", "note": "despite + having been V3: nhượng bộ, hành động bị động xảy ra trước.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 7, "globalNum": 2, "section": "st", "orig": "The relief coordinator rang me before I had finished checking the inventory of donated goods.", "keyword": "WHILE", "blankLine": "The relief coordinator rang me ____________________________________________ checking the inventory of donated goods.", "answer": "while I was in the process of", "answers": ["The relief coordinator rang me while I was in the process of checking the inventory of donated goods.", "while I was in the process of"], "wordCount": "7 từ", "extended": true, "fullSentence": "The relief coordinator rang me while I was in the process of checking the inventory of donated goods.", "note": "while + QKTD; in the process of V-ing chỉ việc chưa xong.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}, {"localNum": 8, "globalNum": 3, "section": "st", "orig": "We have not upgraded the laboratory's software for eighteen months.", "keyword": "LAST", "blankLine": "It ____________________________________________ upgraded the laboratory's software.", "answer": "has been eighteen months since we last", "answers": ["It has been eighteen months since we last upgraded the laboratory's software.", "has been eighteen months since we last"], "wordCount": "7 từ", "extended": true, "fullSentence": "It has been eighteen months since we last upgraded the laboratory's software.", "note": "It has been + khoảng thời gian + since + S + last + QKĐ.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 9, "globalNum": 4, "section": "st", "orig": "The producer forced the contestants to practise the whole opening sequence again.", "keyword": "MADE", "blankLine": "The contestants ____________________________________________ opening sequence again.", "answer": "were made to rehearse the entire", "answers": ["The contestants were made to rehearse the entire opening sequence again.", "were made to rehearse the entire"], "wordCount": "6 từ", "extended": true, "fullSentence": "The contestants were made to rehearse the entire opening sequence again.", "note": "make O V bare → O be made to V; whole = entire, practise = rehearse.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 10, "globalNum": 5, "section": "st", "orig": "The programmer introduced automatic backups in order to prevent the loss of users' files.", "keyword": "AVOIDING", "blankLine": "The programmer introduced automatic backups ____________________________________________ users' files.", "answer": "with a view to avoiding the loss of", "answers": ["The programmer introduced automatic backups with a view to avoiding the loss of users' files.", "with a view to avoiding the loss of"], "wordCount": "8 từ", "extended": true, "fullSentence": "The programmer introduced automatic backups with a view to avoiding the loss of users' files.", "note": "with a view to + V-ing: nhằm mục đích; loss of files.", "ref": "[Global Success 10, Unit 5, p. 54]"}]}, {"id": 2, "title": "Practice Test 02", "questions": [{"localNum": 1, "globalNum": 6, "section": "wf", "sentence": "The scheme addresses several entrenched ____________________ in access to education, including differences associated with income and geographical location.", "root": "EQUAL", "answer": "inequalities", "answers": ["inequalities"], "note": "in- + equality → inequalities; several yêu cầu danh từ số nhiều.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 2, "globalNum": 7, "section": "wf", "sentence": "Although rarely visible to the audience, the stage technicians are virtually ____________________ to a successful live performance; the show simply cannot proceed without them.", "root": "DISPENSE", "answer": "indispensable", "answers": ["indispensable"], "note": "in- + dispensable: không thể thiếu; indispensable to.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 3, "globalNum": 8, "section": "wf", "sentence": "The software's ____________________ with older operating systems, not any shortage of storage space, accounts for its failure to run on those devices.", "root": "COMPATIBLE", "answer": "incompatibility", "answers": ["incompatibility"], "note": "in- + compatibility: sự không tương thích; collocation incompatibility with.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 4, "globalNum": 9, "section": "wf", "sentence": "The personal knowledge accumulated by the retired volunteer over thirty years is ____________________; no automated service could provide an equivalent.", "root": "REPLACE", "answer": "irreplaceable", "answers": ["irreplaceable"], "note": "replace + -able + ir-: không thể thay thế; không có phương án tương đương.", "ref": "[Global Success 10, Unit 4, p. 45]"}, {"localNum": 5, "globalNum": 10, "section": "wf", "sentence": "The attempt to increase ticket sales backfired ____________________ when the publicity campaign attracted widespread criticism instead of new listeners.", "root": "SPECTACLE", "answer": "spectacularly", "answers": ["spectacularly"], "note": "spectacular + -ly; backfire spectacularly: phản tác dụng nghiêm trọng.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 6, "globalNum": 6, "section": "st", "orig": "I was just about to leave the community centre, but a group of new volunteers arrived.", "keyword": "WHEN", "blankLine": "I ____________________________________________ a group of new volunteers arrived.", "answer": "was on the point of leaving when", "answers": ["I was on the point of leaving when a group of new volunteers arrived.", "was on the point of leaving when"], "wordCount": "7 từ", "extended": true, "fullSentence": "I was on the point of leaving when a group of new volunteers arrived.", "note": "be on the point of V-ing = be about to V; when nối sự việc chen ngang.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}, {"localNum": 7, "globalNum": 7, "section": "st", "orig": "The competition rules prohibited contestants from using pre-recorded backing tracks.", "keyword": "ALLOWED", "blankLine": "Under the competition rules, contestants ____________________________________________ pre-recorded backing tracks.", "answer": "were not allowed to make use of", "answers": ["Under the competition rules, contestants were not allowed to make use of pre-recorded backing tracks.", "were not allowed to make use of"], "wordCount": "7 từ", "extended": false, "fullSentence": "Under the competition rules, contestants were not allowed to make use of pre-recorded backing tracks.", "note": "prohibit from V-ing → not be allowed to V; make use of = use.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 8, "globalNum": 8, "section": "st", "orig": "The research team still hasn't devised a satisfactory solution to the overheating problem.", "keyword": "YET", "blankLine": "The research team ____________________________________________ a satisfactory solution to the overheating problem.", "answer": "have yet to come up with", "answers": ["The research team have yet to come up with a satisfactory solution to the overheating problem.", "have yet to come up with"], "wordCount": "6 từ", "extended": true, "fullSentence": "The research team have yet to come up with a satisfactory solution to the overheating problem.", "note": "have yet to V = chưa làm; come up with = devise.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 9, "globalNum": 9, "section": "st", "orig": "The local youth club has assumed responsibility for getting emergency supplies to isolated households.", "keyword": "TAKEN", "blankLine": "The local youth club has ____________________________________________ emergency supplies to isolated households.", "answer": "taken responsibility for distributing", "answers": ["The local youth club has taken responsibility for distributing emergency supplies to isolated households.", "taken responsibility for distributing"], "wordCount": "4 từ", "extended": false, "fullSentence": "The local youth club has taken responsibility for distributing emergency supplies to isolated households.", "note": "take responsibility for + V-ing; distribute = get supplies to.", "ref": "[Global Success 10, Unit 4, p. 45, 48]"}, {"localNum": 10, "globalNum": 10, "section": "st", "orig": "The cancellation of the final train meant that we were forced to find alternative transport.", "keyword": "CHOICE", "blankLine": "The final train was cancelled, ____________________________________________ find alternative transport.", "answer": "so we had no choice but to", "answers": ["The final train was cancelled, so we had no choice but to find alternative transport.", "so we had no choice but to"], "wordCount": "7 từ", "extended": true, "fullSentence": "The final train was cancelled, so we had no choice but to find alternative transport.", "note": "so chỉ hệ quả; have no choice but to V.", "ref": "[Global Success 10, Unit 3, p. 30]"}]}, {"id": 3, "title": "Practice Test 03", "questions": [{"localNum": 1, "globalNum": 11, "section": "wf", "sentence": "The filter deleted files ____________________, making no distinction between backups and essential working documents.", "root": "DISCRIMINATE", "answer": "indiscriminately", "answers": ["indiscriminately"], "note": "in- + discriminate + -ly: không phân biệt; bổ nghĩa deleted.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 2, "globalNum": 12, "section": "wf", "sentence": "The publication of detailed financial records is intended to strengthen ____________________, ensuring that trustees can be held responsible for how donations are spent.", "root": "ACCOUNT", "answer": "accountability", "answers": ["accountability"], "note": "accountable + -ity: trách nhiệm giải trình; không chỉ việc ghi sổ.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 3, "globalNum": 13, "section": "wf", "sentence": "Experts questioned the ____________________ of the purportedly traditional recording after discovering that it contained a recently invented instrument.", "root": "AUTHENTIC", "answer": "authenticity", "answers": ["authenticity"], "note": "authentic + -ity: tính xác thực; questioned the authenticity of.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 4, "globalNum": 14, "section": "wf", "sentence": "A device dependent on a scarce, non-renewable resource may be commercially viable in the short term yet environmentally ____________________ in the long run.", "root": "SUSTAIN", "answer": "unsustainable", "answers": ["unsustainable"], "note": "un- + sustainable: không bền vững; đối chiếu ngắn hạn và dài hạn.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 5, "globalNum": 15, "section": "wf", "sentence": "Unlike the beneficiaries, the campaign's regular financial ____________________ provide resources rather than receive assistance.", "root": "CONTRIBUTE", "answer": "contributors", "answers": ["contributors"], "note": "contribute → contributor → contributors; người đóng góp, đối lập với người nhận.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 6, "globalNum": 11, "section": "st", "orig": "No device of this kind has ever been tested in our laboratory before.", "keyword": "FIRST", "blankLine": "This ____________________________________________ been tested in our laboratory.", "answer": "is the first time such a device has", "answers": ["This is the first time such a device has been tested in our laboratory.", "is the first time such a device has"], "wordCount": "8 từ", "extended": true, "fullSentence": "This is the first time such a device has been tested in our laboratory.", "note": "This is the first time + HTHT; so sánh trải nghiệm, giữ bị động.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 7, "globalNum": 12, "section": "st", "orig": "The volunteers agreed to provide assistance even though they did not expect anyone to pay them.", "keyword": "WITHOUT", "blankLine": "The volunteers agreed to provide assistance ____________________________________________.", "answer": "without expecting to be paid", "answers": ["The volunteers agreed to provide assistance without expecting to be paid.", "without expecting to be paid"], "wordCount": "5 từ", "extended": true, "fullSentence": "The volunteers agreed to provide assistance without expecting to be paid.", "note": "without + V-ing; expect to be paid (to-infinitive bị động).", "ref": "[Global Success 10, Unit 4, p. 45, 54]"}, {"localNum": 8, "globalNum": 13, "section": "st", "orig": "The musicians agreed that they would not ask the charity to reimburse their travel expenses.", "keyword": "AGREEMENT", "blankLine": "The musicians ____________________________________________ reimbursement from the charity for their travel expenses.", "answer": "reached an agreement not to seek", "answers": ["The musicians reached an agreement not to seek reimbursement from the charity for their travel expenses.", "reached an agreement not to seek"], "wordCount": "6 từ", "extended": true, "fullSentence": "The musicians reached an agreement not to seek reimbursement from the charity for their travel expenses.", "note": "reach an agreement not to V; seek reimbursement = ask to be reimbursed.", "ref": "[Global Success 10, Unit 3, p. 30, 36]"}, {"localNum": 9, "globalNum": 14, "section": "st", "orig": "Engineers began testing the prototype in March and have continued testing it ever since.", "keyword": "SINCE", "blankLine": "The prototype ____________________________________________ March.", "answer": "has been undergoing tests since", "answers": ["The prototype has been undergoing tests since March.", "has been undergoing tests since"], "wordCount": "5 từ", "extended": true, "fullSentence": "The prototype has been undergoing tests since March.", "note": "HTHTTD với since; undergo tests = được kiểm tra.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 10, "globalNum": 15, "section": "st", "orig": "The high registration fees discouraged some students from participating in the fundraising event.", "keyword": "PART", "blankLine": "Some students ____________________________________________ the fundraising event by the high registration fees.", "answer": "were discouraged from taking part in", "answers": ["Some students were discouraged from taking part in the fundraising event by the high registration fees.", "were discouraged from taking part in"], "wordCount": "6 từ", "extended": true, "fullSentence": "Some students were discouraged from taking part in the fundraising event by the high registration fees.", "note": "discourage O from V-ing → bị động; take part in = participate.", "ref": "[Global Success 10, Unit 4, p. 45]"}]}, {"id": 4, "title": "Practice Test 04", "questions": [{"localNum": 1, "globalNum": 16, "section": "wf", "sentence": "Despite the considerable publicity surrounding the young pianist, critics regarded the performance as competent but otherwise ____________________, no more remarkable than hundreds of others.", "root": "EXCEPT", "answer": "unexceptional", "answers": ["unexceptional"], "note": "un- + exceptional: không có gì nổi bật; competent but otherwise.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 2, "globalNum": 17, "section": "wf", "sentence": "Once the only copy of a file has been permanently overwritten, the original data may become completely ____________________, even with specialist recovery software.", "root": "RETRIEVE", "answer": "irretrievable", "answers": ["irretrievable"], "note": "ir- + retrievable: không thể khôi phục; become + tính từ.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 3, "globalNum": 18, "section": "wf", "sentence": "The programme seeks to include socially ____________________ groups that have historically been excluded from local decision-making processes.", "root": "MARGINAL", "answer": "marginalised", "answers": ["marginalised", "marginalized"], "note": "marginalise + -ed: bị gạt ra bên lề xã hội; socially marginalized (AmE) cũng đúng.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 4, "globalNum": 19, "section": "wf", "sentence": "Part of the attraction of live competitions is their inherent ____________________: even experienced judges cannot know in advance who will qualify.", "root": "PREDICT", "answer": "unpredictability", "answers": ["unpredictability"], "note": "un- + predict + -able + -ity: tính khó đoán; inherent + danh từ.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 5, "globalNum": 20, "section": "wf", "sentence": "The report established the technical ____________________ of the original proposal, demonstrating that no available sensor could meet the required specifications.", "root": "FEASIBLE", "answer": "infeasibility", "answers": ["infeasibility"], "note": "in- + feasibility: tính bất khả thi; established the + danh từ.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 6, "globalNum": 16, "section": "st", "orig": "The singer managed to persuade the audience to join in with the final chorus.", "keyword": "SUCCEEDED", "blankLine": "The singer ____________________________________________ join in with the final chorus.", "answer": "succeeded in getting the audience to", "answers": ["The singer succeeded in getting the audience to join in with the final chorus.", "succeeded in getting the audience to"], "wordCount": "6 từ", "extended": true, "fullSentence": "The singer succeeded in getting the audience to join in with the final chorus.", "note": "succeed in V-ing; get O to V = thuyết phục O làm.", "ref": "[Global Success 10, Unit 3, p. 30, 36]"}, {"localNum": 7, "globalNum": 17, "section": "st", "orig": "Users who connect to unsecured networks run the risk that someone may steal their data.", "keyword": "RISK", "blankLine": "By connecting to unsecured networks, users ____________________________________________ others.", "answer": "risk having their data stolen by", "answers": ["By connecting to unsecured networks, users risk having their data stolen by others.", "risk having their data stolen by"], "wordCount": "6 từ", "extended": true, "fullSentence": "By connecting to unsecured networks, users risk having their data stolen by others.", "note": "risk + having O V3: có nguy cơ bị tác động; stolen by others.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 8, "globalNum": 18, "section": "st", "orig": "It was while I was visiting the relief centre that I first heard about the scheme.", "keyword": "DURING", "blankLine": "I first heard about the scheme ____________________________________________ the relief centre.", "answer": "during the course of my visit to", "answers": ["I first heard about the scheme during the course of my visit to the relief centre.", "during the course of my visit to"], "wordCount": "7 từ", "extended": true, "fullSentence": "I first heard about the scheme during the course of my visit to the relief centre.", "note": "during + cụm danh từ; during the course of my visit.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}, {"localNum": 9, "globalNum": 19, "section": "st", "orig": "Unless you reserve a seat in advance, you won't be able to attend the concert.", "keyword": "OTHERWISE", "blankLine": "Reserve a seat in advance; ____________________________________________ attend the concert.", "answer": "otherwise you will be unable to", "answers": ["Reserve a seat in advance; otherwise you will be unable to attend the concert.", "otherwise you will be unable to"], "wordCount": "6 từ", "extended": true, "fullSentence": "Reserve a seat in advance; otherwise you will be unable to attend the concert.", "note": "otherwise = nếu không; kết quả phủ định.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 10, "globalNum": 20, "section": "st", "orig": "With this feature, users can open confidential documents without having to enter a password each time.", "keyword": "ENABLES", "blankLine": "This feature ____________________________________________ confidential documents without having to enter a password each time.", "answer": "enables users to gain access to", "answers": ["This feature enables users to gain access to confidential documents without having to enter a password each time.", "enables users to gain access to"], "wordCount": "6 từ", "extended": false, "fullSentence": "This feature enables users to gain access to confidential documents without having to enter a password each time.", "note": "enable O to V; gain access to = truy cập.", "ref": "[Global Success 10, Unit 5, p. 53–54]"}]}, {"id": 5, "title": "Practice Test 05", "questions": [{"localNum": 1, "globalNum": 21, "section": "wf", "sentence": "Although rural residents make up a small share of the population, they are ____________________ affected by the withdrawal of the free transport service.", "root": "PROPORTION", "answer": "disproportionately", "answers": ["disproportionately"], "note": "dis- + proportionate + -ly: ở mức không tương xứng; bổ nghĩa affected.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 2, "globalNum": 22, "section": "wf", "sentence": "In the final mix, the two singers' voices were almost ____________________ from one another, making it impossible to identify which singer was leading.", "root": "DISTINGUISH", "answer": "indistinguishable", "answers": ["indistinguishable"], "note": "in- + distinguishable: không thể phân biệt; from one another.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 3, "globalNum": 23, "section": "wf", "sentence": "The rapid ____________________ of perfectly functioning devices is driven partly by the withdrawal of software support rather than by physical deterioration.", "root": "OBSOLETE", "answer": "obsolescence", "answers": ["obsolescence"], "note": "obsolete → obsolescence: quá trình trở nên lỗi thời.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 4, "globalNum": 24, "section": "wf", "sentence": "Some participants gave up their positions ____________________ after a sudden change in eligibility rules left them with no choice.", "root": "VOLUNTARY", "answer": "involuntarily", "answers": ["involuntarily"], "note": "in- + voluntary + -ly: không tự nguyện; no choice.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 5, "globalNum": 25, "section": "wf", "sentence": "A widespread ____________________ of the judges' comments led viewers to believe that the contestant had already been disqualified, although no such decision had been made.", "root": "INTERPRET", "answer": "misinterpretation", "answers": ["misinterpretation"], "note": "mis- + interpretation: sự hiểu sai; belief trái sự thật.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 6, "globalNum": 21, "section": "st", "orig": "We haven't received any news from the relief coordinator for a fortnight.", "keyword": "HEARD", "blankLine": "It ____________________________________________ from the relief coordinator.", "answer": "has been a fortnight since we last heard", "answers": ["It has been a fortnight since we last heard from the relief coordinator.", "has been a fortnight since we last heard"], "wordCount": "8 từ", "extended": true, "fullSentence": "It has been a fortnight since we last heard from the relief coordinator.", "note": "It has been + thời gian + since + last + QKĐ; hear from = nhận tin.", "ref": "[Global Success 10, Unit 4, p. 45, 54]"}, {"localNum": 7, "globalNum": 22, "section": "st", "orig": "The singer would not agree to let the organisers make a recording of her performance.", "keyword": "REFUSED", "blankLine": "The singer ____________________________________________ by the organisers.", "answer": "refused to have her performance recorded", "answers": ["The singer refused to have her performance recorded by the organisers.", "refused to have her performance recorded"], "wordCount": "6 từ", "extended": true, "fullSentence": "The singer refused to have her performance recorded by the organisers.", "note": "refuse to V; have O V3: để người khác thực hiện việc gì với O.", "ref": "[Global Success 10, Unit 3, p. 30, 36]"}, {"localNum": 8, "globalNum": 23, "section": "st", "orig": "There is no justification for spending money on this upgrade if the existing device works perfectly well.", "keyword": "WORTH", "blankLine": "It ____________________________________________ this upgrade if the existing device works perfectly well.", "answer": "is not worth spending money on", "answers": ["It is not worth spending money on this upgrade if the existing device works perfectly well.", "is not worth spending money on"], "wordCount": "6 từ", "extended": true, "fullSentence": "It is not worth spending money on this upgrade if the existing device works perfectly well.", "note": "be worth V-ing; spending money on; phủ định.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 9, "globalNum": 24, "section": "st", "orig": "The volunteers heard about the flood before they had finished delivering food parcels.", "keyword": "WHILE", "blankLine": "The volunteers received word of the flood ____________________________________________ delivering food parcels.", "answer": "while they were in the middle of", "answers": ["The volunteers received word of the flood while they were in the middle of delivering food parcels.", "while they were in the middle of"], "wordCount": "7 từ", "extended": false, "fullSentence": "The volunteers received word of the flood while they were in the middle of delivering food parcels.", "note": "while + QKTD; in the middle of V-ing.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}, {"localNum": 10, "globalNum": 25, "section": "st", "orig": "The manager talked the organisers out of proceeding with the performance.", "keyword": "PERSUADED", "blankLine": "The manager ____________________________________________ with the performance.", "answer": "persuaded the organisers not to go ahead", "answers": ["The manager persuaded the organisers not to go ahead with the performance.", "persuaded the organisers not to go ahead"], "wordCount": "7 từ", "extended": false, "fullSentence": "The manager persuaded the organisers not to go ahead with the performance.", "note": "persuade O not to V; go ahead with = proceed with.", "ref": "[Global Success 10, Unit 3, p. 30]"}]}, {"id": 6, "title": "Practice Test 06", "questions": [{"localNum": 1, "globalNum": 26, "section": "wf", "sentence": "The apparent ____________________ of the initial safety mechanism became undeniable when three successive trials showed that it failed to prevent overheating.", "root": "EFFECT", "answer": "ineffectiveness", "answers": ["ineffectiveness"], "note": "in- + effective + -ness: sự thiếu hiệu quả; failed liên tiếp.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 2, "globalNum": 27, "section": "wf", "sentence": "The organisers judge the scheme's ____________________ by the extent to which people of different ages, abilities and backgrounds can take part on equal terms.", "root": "INCLUDE", "answer": "inclusivity", "answers": ["inclusivity", "inclusiveness"], "note": "inclusive + -ity: tính bao trùm; chấp nhận inclusiveness (inclusive + -ness).", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 3, "globalNum": 28, "section": "wf", "sentence": "The judges assessed the students' ____________________ not by counting the devices they produced, but by evaluating their capacity for original thinking.", "root": "INVENT", "answer": "inventiveness", "answers": ["inventiveness"], "note": "inventive + -ness: óc sáng tạo; khác inventions là các sản phẩm.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 4, "globalNum": 29, "section": "wf", "sentence": "The discovery that thousands of votes had been generated by unauthorised accounts rendered the result ____________________ under the competition's own rules.", "root": "LEGITIMATE", "answer": "illegitimate", "answers": ["illegitimate"], "note": "il- + legitimate: không hợp lệ; rendered + O + tính từ.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 5, "globalNum": 30, "section": "wf", "sentence": "The charity's priorities include the sustained ____________________ of clean drinking water rather than a single delivery of emergency supplies.", "root": "PROVIDE", "answer": "provision", "answers": ["provision"], "note": "provide → provision: sự cung cấp; provision of.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 6, "globalNum": 26, "section": "st", "orig": "The company made the new design available to the general public only a moment ago.", "keyword": "JUST", "blankLine": "The new design ____________________________________________ the general public.", "answer": "has only just been made available to", "answers": ["The new design has only just been made available to the general public.", "has only just been made available to"], "wordCount": "7 từ", "extended": true, "fullSentence": "The new design has only just been made available to the general public.", "note": "HTHT bị động; only just = vừa mới.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 7, "globalNum": 27, "section": "st", "orig": "I am excited about the prospect of being able to work alongside experienced volunteers.", "keyword": "FORWARD", "blankLine": "I am ____________________________________________ work alongside experienced volunteers.", "answer": "looking forward to having the opportunity to", "answers": ["I am looking forward to having the opportunity to work alongside experienced volunteers.", "looking forward to having the opportunity to"], "wordCount": "7 từ", "extended": true, "fullSentence": "I am looking forward to having the opportunity to work alongside experienced volunteers.", "note": "look forward to V-ing; have the opportunity to V.", "ref": "[Global Success 10, Unit 4, p. 48]"}, {"localNum": 8, "globalNum": 28, "section": "st", "orig": "The scheme aims to help young musicians develop a distinctive style of their own.", "keyword": "ASSIST", "blankLine": "The scheme aims to ____________________________________________ a distinctive style of their own.", "answer": "assist young musicians in developing", "answers": ["The scheme aims to assist young musicians in developing a distinctive style of their own.", "assist young musicians in developing"], "wordCount": "5 từ", "extended": true, "fullSentence": "The scheme aims to assist young musicians in developing a distinctive style of their own.", "note": "assist O in V-ing = help O (to) V.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 9, "globalNum": 29, "section": "st", "orig": "The devices can be activated without users having to supply any personal information.", "keyword": "WITHOUT", "blankLine": "The devices can be activated ____________________________________________ any personal information.", "answer": "without the need for users to provide", "answers": ["The devices can be activated without the need for users to provide any personal information.", "without the need for users to provide"], "wordCount": "7 từ", "extended": true, "fullSentence": "The devices can be activated without the need for users to provide any personal information.", "note": "without the need for O to V = không cần O làm gì.", "ref": "[Global Success 10, Unit 5, p. 53–54]"}, {"localNum": 10, "globalNum": 30, "section": "st", "orig": "From its foundation onwards, the organisation has coordinated relief efforts in the region.", "keyword": "ESTABLISHED", "blankLine": "The organisation has coordinated relief efforts in the region ____________________________________________.", "answer": "ever since it was established", "answers": ["The organisation has coordinated relief efforts in the region ever since it was established.", "ever since it was established"], "wordCount": "5 từ", "extended": true, "fullSentence": "The organisation has coordinated relief efforts in the region ever since it was established.", "note": "ever since + QKĐ; foundation → was established; giữ HTHT.", "ref": "[Global Success 10, Unit 4, p. 45, 54]"}]}, {"id": 7, "title": "Practice Test 07", "questions": [{"localNum": 1, "globalNum": 31, "section": "wf", "sentence": "The difference in pitch was so slight as to be virtually ____________________ to even the most experienced listener.", "root": "DISCERN", "answer": "indiscernible", "answers": ["indiscernible"], "note": "in- + discernible: không thể nhận biết; discernible to.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 2, "globalNum": 32, "section": "wf", "sentence": "Before portable computers became commonplace, the idea of carrying an entire library in one's pocket would have seemed almost ____________________.", "root": "CONCEIVE", "answer": "inconceivable", "answers": ["inconceivable"], "note": "in- + conceivable: khó có thể tưởng tượng; seemed + tính từ.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 3, "globalNum": 33, "section": "wf", "sentence": "The report documented the serious ____________________ of the current shelter provision, especially its failure to offer enough beds on winter nights.", "root": "ADEQUATE", "answer": "inadequacy", "answers": ["inadequacy"], "note": "in- + adequacy: sự thiếu đầy đủ; danh từ chỉ chất lượng không đủ.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 4, "globalNum": 34, "section": "wf", "sentence": "The prospect of performing alongside her musical idol proved ____________________ to the young singer, despite her initial reluctance to enter the competition.", "root": "RESIST", "answer": "irresistible", "answers": ["irresistible"], "note": "ir- + resistible: quá hấp dẫn không thể cưỡng lại; proved + tính từ.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 5, "globalNum": 35, "section": "wf", "sentence": "Several of the developers' underlying ____________________ about how users would interact with the interface turned out to be groundless.", "root": "ASSUME", "answer": "assumptions", "answers": ["assumptions"], "note": "assume → assumption → assumptions; several + số nhiều.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 6, "globalNum": 31, "section": "st", "orig": "Please make sure the performers remember to take all their equipment away.", "keyword": "REMIND", "blankLine": "Please ____________________________________________ any of their equipment.", "answer": "remind the performers not to leave behind", "answers": ["Please remind the performers not to leave behind any of their equipment.", "remind the performers not to leave behind"], "wordCount": "7 từ", "extended": false, "fullSentence": "Please remind the performers not to leave behind any of their equipment.", "note": "remind O not to V; leave behind đối nghĩa take away.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 7, "globalNum": 32, "section": "st", "orig": "The prototype repeatedly becomes unable to communicate with the remote control unit.", "keyword": "KEEPS", "blankLine": "The prototype ____________________________________________ the remote control unit.", "answer": "keeps losing its ability to communicate with", "answers": ["The prototype keeps losing its ability to communicate with the remote control unit.", "keeps losing its ability to communicate with"], "wordCount": "7 từ", "extended": true, "fullSentence": "The prototype keeps losing its ability to communicate with the remote control unit.", "note": "keep V-ing; lose the ability to V.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 8, "globalNum": 33, "section": "st", "orig": "It took the volunteers all afternoon to examine and organise the donated clothing.", "keyword": "SPENT", "blankLine": "The volunteers ____________________________________________ the donated clothing.", "answer": "spent the entire afternoon sorting through", "answers": ["The volunteers spent the entire afternoon sorting through the donated clothing.", "spent the entire afternoon sorting through"], "wordCount": "6 từ", "extended": true, "fullSentence": "The volunteers spent the entire afternoon sorting through the donated clothing.", "note": "spend time V-ing; sort through = xem xét và phân loại.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 9, "globalNum": 34, "section": "st", "orig": "The producer would prefer the song to be performed live rather than recorded in a studio.", "keyword": "RATHER", "blankLine": "The producer ____________________________________________ have it recorded in a studio.", "answer": "would rather have the song performed live than", "answers": ["The producer would rather have the song performed live than have it recorded in a studio.", "would rather have the song performed live than"], "wordCount": "8 từ", "extended": true, "fullSentence": "The producer would rather have the song performed live than have it recorded in a studio.", "note": "would rather V bare than V bare; have O V3.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 10, "globalNum": 35, "section": "st", "orig": "The security feature ensures that unauthorised users cannot access confidential files.", "keyword": "PREVENTS", "blankLine": "The security feature ____________________________________________ unauthorised users.", "answer": "prevents confidential files from being accessed by", "answers": ["The security feature prevents confidential files from being accessed by unauthorised users.", "prevents confidential files from being accessed by"], "wordCount": "7 từ", "extended": true, "fullSentence": "The security feature prevents confidential files from being accessed by unauthorised users.", "note": "prevent O from being V3; đổi từ chủ động sang bị động.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}]}, {"id": 8, "title": "Practice Test 08", "questions": [{"localNum": 1, "globalNum": 36, "section": "wf", "sentence": "The rapid ____________________ of local residents following the flood transformed a small relief effort into a coordinated community-wide response.", "root": "MOBILISE", "answer": "mobilisation", "answers": ["mobilisation", "mobilization"], "note": "mobilise → mobilisation: sự huy động; AmE: mobilization.", "ref": "[Global Success 10, Unit 4, p. 45]"}, {"localNum": 2, "globalNum": 37, "section": "wf", "sentence": "The conductor was ____________________ in securing permission for young musicians to perform at the international festival.", "root": "INSTRUMENT", "answer": "instrumental", "answers": ["instrumental"], "note": "instrument + -al; instrumental in V-ing: đóng vai trò quan trọng.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 3, "globalNum": 38, "section": "wf", "sentence": "The researchers ruled out deliberate ____________________ of the input data by checking whether the measurements had been artificially altered.", "root": "MANIPULATE", "answer": "manipulation", "answers": ["manipulation"], "note": "manipulate → manipulation: sự thao túng; altered artificially.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 4, "globalNum": 39, "section": "wf", "sentence": "Rather than seeking public recognition or personal advantage, volunteers may be motivated by genuinely ____________________ concerns for others' welfare.", "root": "ALTRUISM", "answer": "altruistic", "answers": ["altruistic"], "note": "altruism → altruistic: vị tha; concerns for others.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 5, "globalNum": 40, "section": "wf", "sentence": "The difference of just two votes was statistically ____________________ and did not establish any reliable preference among the wider audience.", "root": "SIGNIFY", "answer": "insignificant", "answers": ["insignificant"], "note": "in- + significant: không đáng kể; statistically insignificant.", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 6, "globalNum": 36, "section": "st", "orig": "The volunteer had not finished distributing blankets at the moment the rain began.", "keyword": "WHEN", "blankLine": "The volunteer ____________________________________________ the rain began.", "answer": "was still handing out blankets when", "answers": ["The volunteer was still handing out blankets when the rain began.", "was still handing out blankets when"], "wordCount": "6 từ", "extended": false, "fullSentence": "The volunteer was still handing out blankets when the rain began.", "note": "QKTD + when + QKĐ; distribute = hand out.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}, {"localNum": 7, "globalNum": 37, "section": "st", "orig": "The orchestra said it was willing to give up its usual charge for performing at the charity event.", "keyword": "OFFERED", "blankLine": "The orchestra ____________________________________________ performing at the charity event.", "answer": "offered to waive its fee for", "answers": ["The orchestra offered to waive its fee for performing at the charity event.", "offered to waive its fee for"], "wordCount": "6 từ", "extended": true, "fullSentence": "The orchestra offered to waive its fee for performing at the charity event.", "note": "offer to V; waive a fee = bỏ khoản phí.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 8, "globalNum": 38, "section": "st", "orig": "Trying to install the program on incompatible hardware would serve no useful purpose.", "keyword": "POINT", "blankLine": "There is ____________________________________________ the program on incompatible hardware.", "answer": "no point in attempting to install", "answers": ["There is no point in attempting to install the program on incompatible hardware.", "no point in attempting to install"], "wordCount": "6 từ", "extended": true, "fullSentence": "There is no point in attempting to install the program on incompatible hardware.", "note": "there is no point in V-ing; attempt to V.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 9, "globalNum": 39, "section": "st", "orig": "The number of people volunteering at the shelter has increased substantially since January.", "keyword": "RISE", "blankLine": "There ____________________________________________ of people volunteering at the shelter since January.", "answer": "has been a substantial rise in the number", "answers": ["There has been a substantial rise in the number of people volunteering at the shelter since January.", "has been a substantial rise in the number"], "wordCount": "8 từ", "extended": true, "fullSentence": "There has been a substantial rise in the number of people volunteering at the shelter since January.", "note": "There has been a rise in + danh từ; substantially → substantial.", "ref": "[Global Success 10, Unit 4, p. 43, 54]"}, {"localNum": 10, "globalNum": 40, "section": "st", "orig": "Despite having a weak voice, the singer still completed the performance.", "keyword": "THOUGH", "blankLine": "The singer completed the performance, ____________________________________________.", "answer": "weak though her voice was", "answers": ["The singer completed the performance, weak though her voice was.", "weak though her voice was"], "wordCount": "5 từ", "extended": true, "fullSentence": "The singer completed the performance, weak though her voice was.", "note": "Adj + though + S + V: nhượng bộ; đảo bổ ngữ tính từ.", "ref": "[Global Success 10, Unit 3, p. 30]"}]}, {"id": 9, "title": "Practice Test 09", "questions": [{"localNum": 1, "globalNum": 41, "section": "wf", "sentence": "The upgrade was designed to reduce unnecessary energy ____________________ without sacrificing the device's processing speed.", "root": "CONSUME", "answer": "consumption", "answers": ["consumption"], "note": "consume → consumption: sự tiêu thụ; energy consumption.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 2, "globalNum": 42, "section": "wf", "sentence": "The project challenges the widespread public ____________________ that elderly people are inherently incapable of using digital services.", "root": "PERCEIVE", "answer": "perception", "answers": ["perception"], "note": "perceive → perception: nhận thức; perception that + mệnh đề.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 3, "globalNum": 43, "section": "wf", "sentence": "Each musical passage was beautifully played, but the transitions made the work as a whole sound structurally ____________________, with little sense of unity.", "root": "COHERE", "answer": "incoherent", "answers": ["incoherent"], "note": "in- + coherent: thiếu mạch lạc; bổ nghĩa sound.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 4, "globalNum": 44, "section": "wf", "sentence": "The prototype achieved a level of energy efficiency that no previous design had attained, marking an ____________________ technological breakthrough.", "root": "PRECEDE", "answer": "unprecedented", "answers": ["unprecedented"], "note": "un- + precedented: chưa từng có tiền lệ; no previous design.", "ref": "[Global Success 10, Unit 5, p. 54–55]"}, {"localNum": 5, "globalNum": 45, "section": "wf", "sentence": "For the first time, the residents were able to complete the online registration ____________________, without relying on a volunteer to guide them through the process.", "root": "ASSIST", "answer": "unassisted", "answers": ["unassisted"], "note": "un- + assisted: không có người hỗ trợ; bổ nghĩa việc tự hoàn thành.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 6, "globalNum": 41, "section": "st", "orig": "This device is more efficient than any other I have previously used.", "keyword": "USED", "blankLine": "Never before ____________________________________________.", "answer": "have I used a more efficient device", "answers": ["Never before have I used a more efficient device.", "have I used a more efficient device"], "wordCount": "7 từ", "extended": true, "fullSentence": "Never before have I used a more efficient device.", "note": "Never before + đảo trợ động từ + S + V3; so sánh mức cao nhất.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 7, "globalNum": 42, "section": "st", "orig": "Several students have said they are keen to participate in the forthcoming relief campaign.", "keyword": "INTEREST", "blankLine": "Several students have ____________________________________________ the forthcoming relief campaign.", "answer": "expressed an interest in taking part in", "answers": ["Several students have expressed an interest in taking part in the forthcoming relief campaign.", "expressed an interest in taking part in"], "wordCount": "7 từ", "extended": true, "fullSentence": "Several students have expressed an interest in taking part in the forthcoming relief campaign.", "note": "express an interest in V-ing; take part in = participate.", "ref": "[Global Success 10, Unit 4, p. 43–45]"}, {"localNum": 8, "globalNum": 43, "section": "st", "orig": "Online platforms have enabled independent musicians to reach international audiences.", "keyword": "MADE", "blankLine": "Online platforms have ____________________________________________ reach international audiences.", "answer": "made it possible for independent musicians to", "answers": ["Online platforms have made it possible for independent musicians to reach international audiences.", "made it possible for independent musicians to"], "wordCount": "7 từ", "extended": true, "fullSentence": "Online platforms have made it possible for independent musicians to reach international audiences.", "note": "make it + adj + for O + to V; possible = có thể.", "ref": "[Global Success 10, Unit 3, p. 36, 53]"}, {"localNum": 9, "globalNum": 44, "section": "st", "orig": "The school's automated attendance system began operating in September and has not stopped operating since then.", "keyword": "BEEN", "blankLine": "The school's automated attendance system ____________________________________________ September.", "answer": "has been in continuous operation since", "answers": ["The school's automated attendance system has been in continuous operation since September.", "has been in continuous operation since"], "wordCount": "6 từ", "extended": true, "fullSentence": "The school's automated attendance system has been in continuous operation since September.", "note": "HTHT + since; be in continuous operation = hoạt động liên tục.", "ref": "[Global Success 10, Unit 5, p. 54]"}, {"localNum": 10, "globalNum": 45, "section": "st", "orig": "I happened to encounter the charity's director in the course of delivering emergency supplies.", "keyword": "CHANCE", "blankLine": "I met the charity's director ____________________________________________ emergency supplies.", "answer": "by chance while I was delivering", "answers": ["I met the charity's director by chance while I was delivering emergency supplies.", "by chance while I was delivering"], "wordCount": "6 từ", "extended": true, "fullSentence": "I met the charity's director by chance while I was delivering emergency supplies.", "note": "by chance = tình cờ; while + QKTD.", "ref": "[Global Success 10, Unit 4, p. 44, 50]"}]}, {"id": 10, "title": "Practice Test 10", "questions": [{"localNum": 1, "globalNum": 46, "section": "wf", "sentence": "The sound engineers tested the ____________________ of the acoustic effect by checking whether identical settings produced identical results in successive recordings.", "root": "REPRODUCE", "answer": "reproducibility", "answers": ["reproducibility"], "note": "reproducible + -ity: khả năng tái tạo kết quả; identical results.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 2, "globalNum": 47, "section": "wf", "sentence": "The absence of information about how the algorithm reaches its decisions has raised concerns about its lack of ____________________.", "root": "TRANSPARENT", "answer": "transparency", "answers": ["transparency"], "note": "transparent → transparency: tính minh bạch; lack of + danh từ.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 3, "globalNum": 48, "section": "wf", "sentence": "The absence of ramps and other accessible facilities can lead to the systematic ____________________ of wheelchair users from community events.", "root": "EXCLUDE", "answer": "exclusion", "answers": ["exclusion"], "note": "exclude → exclusion: sự loại trừ; exclusion of A from B.", "ref": "[Global Success 10, Unit 4, p. 44–45]"}, {"localNum": 4, "globalNum": 49, "section": "wf", "sentence": "The tribute concert was organised in ____________________ of the composer's lifelong contribution to the country's musical heritage.", "root": "ACKNOWLEDGE", "answer": "acknowledgement", "answers": ["acknowledgement", "acknowledgment"], "note": "acknowledge + -ment: sự ghi nhận; in acknowledgement of (US acknowledgment).", "ref": "[Global Success 10, Unit 3, p. 31]"}, {"localNum": 5, "globalNum": 50, "section": "wf", "sentence": "The ease with which outsiders could access confidential files revealed the system's ____________________ to unauthorised intrusion.", "root": "VULNERABLE", "answer": "vulnerability", "answers": ["vulnerability"], "note": "vulnerable + -ity: tính dễ bị tổn thương; vulnerability to.", "ref": "[Global Success 10, Unit 5, p. 55]"}, {"localNum": 6, "globalNum": 46, "section": "st", "orig": "The artist immediately and unhesitatingly refused the offer of a lucrative recording contract.", "keyword": "HESITATION", "blankLine": "The artist ____________________________________________ the offer of a lucrative recording contract.", "answer": "had no hesitation in turning down", "answers": ["The artist had no hesitation in turning down the offer of a lucrative recording contract.", "had no hesitation in turning down"], "wordCount": "6 từ", "extended": true, "fullSentence": "The artist had no hesitation in turning down the offer of a lucrative recording contract.", "note": "have no hesitation in V-ing; turn down = refuse.", "ref": "[Global Success 10, Unit 3, p. 36]"}, {"localNum": 7, "globalNum": 47, "section": "st", "orig": "Users need not have any previous programming experience to operate the device.", "keyword": "NECESSARY", "blankLine": "It is ____________________________________________ any previous programming experience to operate the device.", "answer": "not necessary for users to have", "answers": ["It is not necessary for users to have any previous programming experience to operate the device.", "not necessary for users to have"], "wordCount": "6 từ", "extended": true, "fullSentence": "It is not necessary for users to have any previous programming experience to operate the device.", "note": "It is not necessary for O to V; need not V.", "ref": "[Global Success 10, Unit 5, p. 53–54]"}, {"localNum": 8, "globalNum": 48, "section": "st", "orig": "The volunteers have committed themselves to making life better for residents of isolated villages.", "keyword": "DEDICATED", "blankLine": "The volunteers have ____________________________________________ residents of isolated villages.", "answer": "dedicated themselves to improving the living conditions of", "answers": ["The volunteers have dedicated themselves to improving the living conditions of residents of isolated villages.", "dedicated themselves to improving the living conditions of"], "wordCount": "8 từ", "extended": true, "fullSentence": "The volunteers have dedicated themselves to improving the living conditions of residents of isolated villages.", "note": "dedicate oneself to V-ing; improve living conditions.", "ref": "[Global Success 10, Unit 4, p. 45, 48]"}, {"localNum": 9, "globalNum": 49, "section": "st", "orig": "We decided against attending the concert because the tickets were prohibitively expensive.", "keyword": "ACCOUNT", "blankLine": "We decided against attending the concert ____________________________________________ prohibitively expensive.", "answer": "on account of the tickets being", "answers": ["We decided against attending the concert on account of the tickets being prohibitively expensive.", "on account of the tickets being"], "wordCount": "6 từ", "extended": true, "fullSentence": "We decided against attending the concert on account of the tickets being prohibitively expensive.", "note": "on account of + N/V-ing: bởi vì; tickets being + adj.", "ref": "[Global Success 10, Unit 3, p. 30]"}, {"localNum": 10, "globalNum": 50, "section": "st", "orig": "When did the developers last release an update to this software?", "keyword": "ELAPSED", "blankLine": "How much time ____________________________________________ released an update to this software?", "answer": "has elapsed since the developers last", "answers": ["How much time has elapsed since the developers last released an update to this software?", "has elapsed since the developers last"], "wordCount": "6 từ", "extended": true, "fullSentence": "How much time has elapsed since the developers last released an update to this software?", "note": "HTHT: time has elapsed since + past simple; elapsed = trôi qua.", "ref": "[Global Success 10, Unit 5, p. 54]"}]}];
+
+function qKey(testId, localNum) {
+  return `t${testId}_q${localNum}`;
+}
+
+/* =========================================================
+   3. STATE & PERSISTENCE
+   ========================================================= */
+const ACCOUNTS_INDEX_KEY = 'vstep_advc1_pack10_accounts_v1';
+const ACTIVE_USER_KEY = 'vstep_advc1_pack10_active_user_v1';
+
+const State = {
+  testId: 1,
+  mode: 'practice',
+  submittedTests: {}, // { [testId]: true }
+  soundEnabled: true,
+  fontScale: 'md',
+  timerSec: 900, // 15:00 per 10-question test
+  timerRunning: false,
+  answers: {},   // { 't1_q1': { val, isCorrect, revealed? } }
+  flags: {},     // { 't1_q1': true }
+  activeEvidence: null,
+  currentUser: null
+};
+let timerHandle = null;
+
+function userStorageKey(userId) {
+  return userId ? ('vstep_advc1_pack10_u_' + userId) : 'vstep_advc1_pack10_guest_v1';
+}
+function getAccountsList() {
+  try { return JSON.parse(localStorage.getItem(ACCOUNTS_INDEX_KEY) || '[]'); } catch (e) { return []; }
+}
+function saveAccountsList(list) {
+  try { localStorage.setItem(ACCOUNTS_INDEX_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function loadStateForUser(userObj) {
+  State.currentUser = userObj || null;
+  State.answers = {};
+  State.flags = {};
+  State.submittedTests = {};
+  State.timerSec = 900;
+  State.timerRunning = false;
+  clearInterval(timerHandle);
+  try {
+    const raw = localStorage.getItem(userStorageKey(userObj ? userObj.id : null));
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d.answers) State.answers = d.answers;
+      if (d.flags) State.flags = d.flags;
+      if (d.submittedTests) State.submittedTests = d.submittedTests;
+      if (d.mode) State.mode = d.mode;
+      if (typeof d.soundEnabled === 'boolean') State.soundEnabled = d.soundEnabled;
+      if (d.fontScale) State.fontScale = d.fontScale;
+      if (typeof d.testId === 'number') State.testId = d.testId;
+    }
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const activeId = localStorage.getItem(ACTIVE_USER_KEY);
+    if (activeId) {
+      const found = getAccountsList().find(u => u.id === activeId);
+      if (found) { loadStateForUser(found); return; }
+    }
+  } catch (e) {}
+  loadStateForUser(null);
+}
+
+function saveState() {
+  try {
+    const key = userStorageKey(State.currentUser ? State.currentUser.id : null);
+    const totalAns = Object.keys(State.answers).length;
+    const totalRight = Object.values(State.answers).filter(x => x.isCorrect).length;
+    localStorage.setItem(key, JSON.stringify({
+      testId: State.testId,
+      answers: State.answers,
+      flags: State.flags,
+      submittedTests: State.submittedTests,
+      mode: State.mode,
+      soundEnabled: State.soundEnabled,
+      fontScale: State.fontScale,
+      updatedAt: new Date().toISOString()
+    }));
+    if (State.currentUser) {
+      const list = getAccountsList();
+      const idx = list.findIndex(u => u.id === State.currentUser.id);
+      if (idx >= 0) {
+        list[idx].answered = totalAns;
+        list[idx].correct = totalRight;
+        list[idx].updatedAt = new Date().toISOString();
+        saveAccountsList(list);
+      }
+    }
+  } catch (e) {}
+}
+
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[’‘`]/g, "'").replace(/[.?!]+$/g, '').replace(/\s+/g, ' ');
+}
+function countWords(s) {
+  const t = (s || '').trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+function escapeHtml(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showToast(msg, kind = 'info') {
+  const area = document.getElementById('toastArea');
+  const el = document.createElement('div');
+  const cls = kind === 'ok' ? 'bg-emerald-600 text-white' : kind === 'err' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white';
+  el.className = `${cls} px-3.5 py-2 rounded-xl shadow-lg text-xs font-bold transition-opacity duration-300`;
+  el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2300);
+}
+
+/* =========================================================
+   4. INTERACTION HANDLERS
+   ========================================================= */
+function getCurrentTest() {
+  return PRACTICE_TESTS.find(t => t.id === State.testId) || PRACTICE_TESTS[0];
+}
+
+function isFeedbackVisible(testId, localNum) {
+  if (State.submittedTests[testId]) return true;
+  const key = qKey(testId, localNum);
+  if (State.mode === 'practice') return !!State.answers[key];
+  return false;
+}
+
+function evaluateAnswer(q, rawVal) {
+  const v = norm(rawVal);
+  return q.answers.some(a => norm(a) === v);
+}
+
+function checkQuestion(localNum) {
+  const t = getCurrentTest();
+  const q = t.questions.find(x => x.localNum === localNum);
+  const inp = document.getElementById('inp_' + localNum);
+  if (!q || !inp) return;
+  const v = inp.value.trim();
+  if (!v) {
+    showToast('Hãy nhập câu trả lời trước khi kiểm tra!', 'err');
+    inp.focus();
+    return;
+  }
+  const isCorrect = evaluateAnswer(q, v);
+  State.answers[qKey(t.id, localNum)] = { val: v, isCorrect };
+  if (State.mode === 'practice') {
+    if (isCorrect) SoundFX.correct(); else SoundFX.wrong();
+  } else {
+    SoundFX.click();
+  }
+  saveState();
+  renderAll();
+}
+
+function revealQuestion(localNum) {
+  const t = getCurrentTest();
+  SoundFX.click();
+  State.answers[qKey(t.id, localNum)] = { val: '(Xem KEY)', isCorrect: false, revealed: true };
+  saveState();
+  renderAll();
+}
+
+function updateWordHint(localNum) {
+  const t = getCurrentTest();
+  const q = t.questions.find(x => x.localNum === localNum);
+  const inp = document.getElementById('inp_' + localNum);
+  const hint = document.getElementById('whint_' + localNum);
+  if (!q || !inp || !hint) return;
+  const v = inp.value.trim();
+  if (q.section === 'wf') {
+    const wc = countWords(v);
+    if (!v) { hint.innerHTML = 'Gợi ý: điền <b>1 từ duy nhất</b>'; return; }
+    hint.innerHTML = wc === 1
+      ? '<span class="text-emerald-700 font-bold">✓ 1 từ</span>'
+      : `<span class="text-amber-700 font-bold">⚠️ Đang có ${wc} từ (yêu cầu ONE WORD ONLY)</span>`;
+  } else {
+    const wc = countWords(v);
+    const hasKw = v.toLowerCase().includes(q.keyword.toLowerCase());
+    if (!v) { hint.innerHTML = `Yêu cầu: <b>2–8 từ</b>, giữ nguyên từ khóa <b>${q.keyword}</b>`; return; }
+    const wcStatus = (wc >= 2 && wc <= 8)
+      ? `<span class="text-emerald-700 font-bold">✓ ${wc} từ</span>`
+      : `<span class="text-amber-700 font-bold">⚠️ ${wc} từ (giới hạn 2–8 từ)</span>`;
+    const kwStatus = hasKw
+      ? `<span class="text-emerald-700 font-bold">✓ Có từ "${q.keyword}"</span>`
+      : `<span class="text-rose-600 font-bold">✗ Thiếu từ "${q.keyword}"</span>`;
+    hint.innerHTML = `${wcStatus} • ${kwStatus}`;
+  }
+}
+
+function toggleFlag(localNum) {
+  const key = qKey(State.testId, localNum);
+  State.flags[key] = !State.flags[key];
+  SoundFX.click();
+  saveState();
+  renderAll();
+}
+
+function highlightEvidence(localNum) {
+  State.activeEvidence = localNum;
+  SoundFX.click();
+  renderLeftPane();
+  setTimeout(() => {
+    const el = document.getElementById('ev_row_' + localNum);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 40);
+}
+
+function jumpToQuestion(localNum) {
+  SoundFX.click();
+  setTimeout(() => {
+    const el = document.getElementById('qcard_' + localNum);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const inp = document.getElementById('inp_' + localNum);
+    if (inp) inp.focus();
+  }, 30);
+}
+
+function switchTest(testId) {
+  State.testId = testId;
+  State.activeEvidence = null;
+  State.timerSec = 900;
+  clearInterval(timerHandle);
+  State.timerRunning = false;
+  SoundFX.click();
+  saveState();
+  renderAll();
+  const l = document.getElementById('paneLeft');
+  const r = document.getElementById('paneRight');
+  if (l) l.scrollTop = 0;
+  if (r) r.scrollTop = 0;
+}
+
+function openModal(title, desc, onConfirm) {
+  const m = document.getElementById('confirmModal');
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDesc').textContent = desc;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  const okBtn = document.getElementById('modalOk');
+  const newOk = okBtn.cloneNode(true);
+  okBtn.parentNode.replaceChild(newOk, okBtn);
+  newOk.addEventListener('click', () => {
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+    onConfirm();
+  });
+}
+
+function finalizeCurrentTest() {
+  const t = getCurrentTest();
+  t.questions.forEach(q => {
+    const inp = document.getElementById('inp_' + q.localNum);
+    if (inp && inp.value.trim()) {
+      const v = inp.value.trim();
+      State.answers[qKey(t.id, q.localNum)] = { val: v, isCorrect: evaluateAnswer(q, v) };
+    }
+  });
+  State.submittedTests[t.id] = true;
+  clearInterval(timerHandle);
+  State.timerRunning = false;
+  saveState();
+  SoundFX.fanfare();
+  renderAll();
+  showToast(`🎉 Đã nộp ${t.title} & mở khóa giải thích chi tiết cả 10 câu!`, 'ok');
+}
+
+/* =========================================================
+   5. LEFT PANE RENDERER (LIVE TEST SHEET + STRATEGY GUIDE)
+   ========================================================= */
+function makeBlankPill(tId, q) {
+  const key = qKey(tId, q.localNum);
+  const rec = State.answers[key];
+  const fb = isFeedbackVisible(tId, q.localNum);
+  let cls = 'blank-pill';
+  let txt = `(${String(q.localNum).padStart(2, '0')}) ________`;
+  if (rec && !rec.revealed) {
+    txt = `(${String(q.localNum).padStart(2, '0')}) ${escapeHtml(rec.val)}`;
+    if (fb) cls += rec.isCorrect ? ' ok' : ' bad';
+    else cls += ' filled';
+  } else if ((rec && rec.revealed) || fb) {
+    txt = `(${String(q.localNum).padStart(2, '0')}) ${escapeHtml(q.answer)}`;
+    cls += ' bad';
+  }
+  return `<span onclick="jumpToQuestion(${q.localNum})" class="${cls}" title="Bấm để nhảy tới câu ${q.localNum}">${txt}</span>`;
+}
+
+function renderLeftPane() {
+  const left = document.getElementById('paneLeft');
+  const t = getCurrentTest();
+  const wfQs = t.questions.filter(q => q.section === 'wf');
+  const stQs = t.questions.filter(q => q.section === 'st');
+
+  const wfRows = wfQs.map(q => {
+    const filledLine = escapeHtml(q.sentence).replace(/_{4,}/, makeBlankPill(t.id, q));
+    const active = State.activeEvidence === q.localNum ? ' active-ev' : '';
+    return `
+      <div id="ev_row_${q.localNum}" class="ev-row${active} text-xs sm:text-sm leading-relaxed text-slate-800 border-b border-slate-100 last:border-b-0">
+        <span class="font-extrabold text-[#0F3A7D] mr-1">${String(q.localNum).padStart(2, '0')}.</span>
+        ${filledLine}
+        <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200 text-[#0F3A7D] font-extrabold text-[11px]">${q.root}</span>
+      </div>
+    `;
+  }).join('');
+
+  const stRows = stQs.map(q => {
+    const filledBlank = escapeHtml(q.blankLine).replace(/_{4,}/, makeBlankPill(t.id, q));
+    const active = State.activeEvidence === q.localNum ? ' active-ev' : '';
+    return `
+      <div id="ev_row_${q.localNum}" class="ev-row${active} text-xs sm:text-sm leading-relaxed text-slate-800 border-b border-slate-100 last:border-b-0 space-y-1">
+        <div>
+          <span class="font-extrabold text-[#0F3A7D] mr-1">${String(q.localNum).padStart(2, '0')}.</span>
+          <span class="text-slate-600">${escapeHtml(q.orig)}</span>
+          <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-[11px]">${q.keyword}</span>
+        </div>
+        <div class="pl-5 font-medium text-slate-900">→ ${filledBlank}</div>
+      </div>
+    `;
+  }).join('');
+
+  left.innerHTML = `
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0F3A7D] text-xs font-extrabold border border-blue-200">
+          🔥 ${t.title.toUpperCase()} • ADVANCED B2–C1 (CHALLENGING)
+        </span>
+        <span class="text-[11px] font-bold text-slate-500">Global Success 10 • Units 3–5</span>
+      </div>
+
+      <!-- I. WORD FORMATION SHEET -->
+      <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+        <div class="font-extrabold text-sm text-[#0F3A7D] border-b border-slate-200 pb-1.5">
+          I. WORD FORMATION <span class="font-semibold text-xs text-slate-500">(Write ONE word in each gap)</span>
+        </div>
+        <div class="space-y-1">${wfRows}</div>
+      </div>
+
+      <!-- II. SENTENCE TRANSFORMATION SHEET -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="font-extrabold text-sm text-[#0F3A7D] border-b border-slate-200 pb-1.5">
+          II. SENTENCE TRANSFORMATION <span class="font-semibold text-xs text-slate-500">(2–8 words, keep given word)</span>
+        </div>
+        <div class="space-y-1.5">${stRows}</div>
+      </div>
+
+      <!-- QUICK STRATEGY BOX -->
+      <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs space-y-1.5 text-slate-700">
+        <div class="font-extrabold text-amber-900">💡 Bí kíp đạt trọn 10/10 điểm:</div>
+        <p>• <b>Word Formation (1–5):</b> Xác định từ loại cần điền (N/V/Adj/Adv), kiểm tra <b>số ít/số nhiều</b> và <b>tiền tố phủ định</b> (<code>un-, in-, im-, dis-, mis-, under-</code>).</p>
+        <p>• <b>Sentence Transformation (6–10):</b> Giữ nguyên 100% từ khóa in hoa, đếm đủ <b>2 đến 8 từ</b>, kiểm tra kỹ thì (QKĐ/QKTD/HTHT) và dạng động từ (<code>to V / V-ing / V bare</code>).</p>
+        <p>• Bấm vào bất kỳ ô trống màu xanh nào ở khung này để nhảy ngay tới ô nhập câu hỏi bên phải!</p>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   6. RIGHT PANE RENDERER (QUESTIONS & DETAILED EXPLANATIONS)
+   ========================================================= */
+function buildDetailedExplanation(q) {
+  if (q.section === 'wf') {
+    return `
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-slate-900">
+            🔑 Đáp án chuẩn: <span class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[#0F3A7D]">${escapeHtml(q.answer)}</span>
+            <span class="text-xs font-bold text-slate-500 ml-1">(từ gốc: ${q.root})</span>
+          </div>
+          <button type="button" onclick="speakEN('${q.answer.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs font-bold text-[#0F3A7D]" title="Nghe phát âm từ đáp án">🔊 Nghe từ</button>
+        </div>
+        <div><b>💡 Giải thích chi tiết:</b> ${escapeHtml(q.note)}</div>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[#0F3A7D] text-[11px] font-bold">📚 ${escapeHtml(q.ref)}</span>
+          <button type="button" onclick="highlightEvidence(${q.localNum})" class="px-2.5 py-0.5 rounded-md bg-[#0F3A7D] hover:bg-[#1A56B0] text-white text-[11px] font-bold">🔍 Soi câu bên trái</button>
+        </div>
+      </div>
+    `;
+  } else {
+    const safeFull = q.fullSentence.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-slate-900">
+            🔑 Đáp án chuẩn: <span class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[#0F3A7D]">${escapeHtml(q.answer)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold ml-1">${escapeHtml(q.wordCount)}</span>
+            ${q.extended ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[11px] font-bold ml-1">⭐ Mở rộng B2–C1</span>' : ''}
+          </div>
+          <button type="button" onclick="speakEN('${safeFull}')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs font-bold text-[#0F3A7D]" title="Nghe cả câu hoàn chỉnh">🔊 Nghe câu</button>
+        </div>
+        <div class="p-2 rounded-lg bg-white/80 border border-slate-200 text-slate-800">
+          <b>📝 Câu hoàn chỉnh:</b> <i>${escapeHtml(q.fullSentence)}</i>
+        </div>
+        <div><b>💡 Giải thích chi tiết:</b> ${escapeHtml(q.note)}</div>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[#0F3A7D] text-[11px] font-bold">📚 ${escapeHtml(q.ref)}</span>
+          <button type="button" onclick="highlightEvidence(${q.localNum})" class="px-2.5 py-0.5 rounded-md bg-[#0F3A7D] hover:bg-[#1A56B0] text-white text-[11px] font-bold">🔍 Soi câu bên trái</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderRightPane() {
+  const right = document.getElementById('paneRight');
+  const t = getCurrentTest();
+
+  const cardsHTML = t.questions.map(q => {
+    const key = qKey(t.id, q.localNum);
+    const rec = State.answers[key];
+    const fb = isFeedbackVisible(t.id, q.localNum);
+    const flagged = !!State.flags[key];
+
+    let secHeader = '';
+    if (q.localNum === 1) {
+      secHeader = `<div class="pt-1"><span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#0F3A7D] text-xs font-extrabold">I. WORD FORMATION (Câu 1–5 • Điền 1 từ)</span></div>`;
+    } else if (q.localNum === 6) {
+      secHeader = `<div class="pt-3"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">II. SENTENCE TRANSFORMATION (Câu 6–10 • Điền 2–8 từ)</span></div>`;
+    }
+
+    let badge = '';
+    if (fb) {
+      if (rec && rec.isCorrect) {
+        badge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✓ Đúng (+1đ)</span>';
+      } else if (!rec) {
+        badge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">✗ Bỏ trống</span>';
+      } else {
+        badge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">✗ Chưa đúng</span>';
+      }
+    } else if (rec) {
+      badge = '<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Đã lưu</span>';
+    }
+
+    const promptHTML = q.section === 'wf'
+      ? `<div>${escapeHtml(q.sentence)} <span class="inline-block ml-1 px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-[#0F3A7D] font-extrabold text-xs">${q.root}</span></div>`
+      : `<div class="space-y-1">
+          <div>${escapeHtml(q.orig)} <span class="inline-block ml-1 px-2 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-xs">${q.keyword}</span></div>
+          <div class="text-slate-600 font-medium text-xs sm:text-sm">→ ${escapeHtml(q.blankLine)}</div>
+        </div>`;
+
+    const val = rec && !rec.revealed ? escapeHtml(rec.val) : '';
+    const border = fb ? (rec?.isCorrect ? 'border-emerald-500 bg-emerald-50/40' : 'border-rose-400 bg-rose-50/40') : 'border-slate-300 bg-white';
+    const placeholder = q.section === 'wf'
+      ? `Nhập dạng đúng của từ (${q.root})...`
+      : `Điền phần còn thiếu (2–8 từ, có từ "${q.keyword}")...`;
+
+    const explainHTML = fb
+      ? `<div class="mt-3 p-3.5 rounded-xl border ${rec?.isCorrect ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border-amber-200 text-slate-800'} text-xs sm:text-sm leading-relaxed">
+          ${buildDetailedExplanation(q)}
+        </div>`
+      : '';
+
+    return `
+      ${secHeader}
+      <div id="qcard_${q.localNum}" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-[#0F3A7D] text-white font-extrabold text-xs flex items-center justify-center mt-0.5">${q.localNum}</span>
+            <div class="text-sm font-semibold text-slate-900 leading-relaxed">${promptHTML}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${badge}
+            <button type="button" onclick="toggleFlag(${q.localNum})" class="px-2 py-1 rounded-lg text-xs font-bold border ${flagged ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-amber-700'}" title="Đánh dấu xem lại (Flag)">
+              🚩
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-col sm:flex-row gap-2">
+          <input id="inp_${q.localNum}" type="text" value="${val}" placeholder="${placeholder}"
+            oninput="updateWordHint(${q.localNum})"
+            onkeydown="if(event.key==='Enter'){checkQuestion(${q.localNum})}"
+            class="flex-1 px-3.5 py-2 rounded-xl border-2 ${border} text-sm font-semibold focus:outline-none focus:border-[#1A56B0]" />
+          <div class="flex gap-1.5">
+            <button type="button" onclick="checkQuestion(${q.localNum})" class="px-4 py-2 rounded-xl bg-[#1A56B0] hover:bg-[#14438A] text-white text-xs font-extrabold">
+              ${State.mode === 'exam' && !State.submittedTests[t.id] ? 'Lưu' : 'Kiểm tra'}
+            </button>
+            ${State.mode === 'practice' ? `<button type="button" onclick="revealQuestion(${q.localNum})" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">KEY</button>` : ''}
+          </div>
+        </div>
+        <div id="whint_${q.localNum}" class="mt-1.5 text-[11px] text-slate-500">
+          ${q.section === 'wf' ? 'Gợi ý: điền <b>1 từ duy nhất</b>' : `Yêu cầu: <b>2–8 từ</b>, giữ nguyên từ khóa <b>${q.keyword}</b>`}
+        </div>
+        ${explainHTML}
+      </div>
+    `;
+  }).join('');
+
+  const doneCount = t.questions.filter(q => State.answers[qKey(t.id, q.localNum)]).length;
+
+  right.innerHTML = `
+    <div class="space-y-3.5 pb-8">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-extrabold text-base text-[#0F3A7D]">${t.title.toUpperCase()} — LÀM BÀI & GIẢI THÍCH</h3>
+        <span class="text-xs font-bold text-slate-500">${doneCount}/10 câu đã làm</span>
+      </div>
+      ${cardsHTML}
+    </div>
+  `;
+}
+
+/* =========================================================
+   7. CHROME: HEADER, 10 TEST TABS, SCORE BANNER & PALETTE
+   ========================================================= */
+function renderChrome() {
+  const t = getCurrentTest();
+
+  const exBtn = document.getElementById('modeExamBtn');
+  const prBtn = document.getElementById('modePracticeBtn');
+  exBtn.className = `px-2.5 py-1 rounded-md transition ${State.mode === 'exam' ? 'bg-white text-[#0F3A7D]' : 'text-blue-100 hover:text-white'}`;
+  prBtn.className = `px-2.5 py-1 rounded-md transition ${State.mode === 'practice' ? 'bg-white text-[#0F3A7D]' : 'text-blue-100 hover:text-white'}`;
+
+  const accLbl = document.getElementById('accountLabel');
+  if (accLbl) accLbl.textContent = State.currentUser ? State.currentUser.name : 'Đăng nhập';
+
+  document.getElementById('soundIcon').textContent = State.soundEnabled ? '🔔' : '🔕';
+  document.getElementById('soundText').textContent = State.soundEnabled ? 'Ting Ting' : 'Tắt âm';
+
+  const sc = document.getElementById('splitContainer');
+  sc.classList.remove('font-scale-sm', 'font-scale-md', 'font-scale-lg');
+  sc.classList.add('font-scale-' + State.fontScale);
+
+  const m = String(Math.floor(State.timerSec / 60)).padStart(2, '0');
+  const s = String(State.timerSec % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+  document.getElementById('timerToggleBtn').textContent = State.timerRunning ? '⏸' : '▶';
+  const tb = document.getElementById('timerBox');
+  if (State.timerSec <= 120) tb.classList.add('text-rose-700', 'bg-rose-100');
+  else tb.classList.remove('text-rose-700', 'bg-rose-100');
+
+  // 10 Test Tabs
+  document.getElementById('testTabs').innerHTML = PRACTICE_TESTS.map(pt => {
+    const active = State.testId === pt.id;
+    const done = pt.questions.filter(q => State.answers[qKey(pt.id, q.localNum)]).length;
+    const ok = pt.questions.filter(q => State.answers[qKey(pt.id, q.localNum)]?.isCorrect).length;
+    const perfect = ok === 10 && (State.mode === 'practice' || State.submittedTests[pt.id]);
+    let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50';
+    if (active) cls = 'bg-[#0F3A7D] text-white border-[#0F3A7D] shadow-xs';
+    else if (perfect) cls = 'bg-emerald-50 text-emerald-800 border-emerald-300';
+    return `
+      <button onclick="switchTest(${pt.id})" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition border ${cls}">
+        Đề ${String(pt.id).padStart(2, '0')} <span class="${active ? 'text-blue-200' : 'text-slate-400'}">(${done}/10)</span>
+      </button>
+    `;
+  }).join('');
+
+  // Overall 100-question stats
+  const totalAns = Object.keys(State.answers).length;
+  const totalRight = Object.values(State.answers).filter(x => x.isCorrect).length;
+  document.getElementById('headerStats').innerHTML = `
+    <span>Tổng: <b class="text-[#0F3A7D]">${totalAns}/100</b></span>
+    <span>Đúng: <b class="text-emerald-700">${totalRight}/100</b></span>
+  `;
+
+  // Score banner for current test if submitted
+  const banner = document.getElementById('scoreBanner');
+  if (State.submittedTests[t.id]) {
+    banner.classList.remove('hidden');
+    const ok = t.questions.filter(q => State.answers[qKey(t.id, q.localNum)]?.isCorrect).length;
+    const wfOk = t.questions.slice(0, 5).filter(q => State.answers[qKey(t.id, q.localNum)]?.isCorrect).length;
+    const stOk = t.questions.slice(5, 10).filter(q => State.answers[qKey(t.id, q.localNum)]?.isCorrect).length;
+    banner.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-1.5 rounded-xl bg-[#0F3A7D] text-white font-black text-base">🏆 ${t.title}: ${ok} / 10 điểm</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800">Word Formation: <b class="text-emerald-700">${wfOk}/5</b> • Sentence Transformation: <b class="text-emerald-700">${stOk}/5</b></div>
+        </div>
+        ${t.id < 10 ? `<button onclick="switchTest(${t.id + 1})" class="px-3 py-1.5 rounded-lg bg-[#1A56B0] hover:bg-[#14438A] text-white text-xs font-extrabold">Làm tiếp Đề ${String(t.id + 1).padStart(2, '0')} →</button>` : '<span class="text-xs font-extrabold text-emerald-700">🎉 Bạn đã tới Đề cuối cùng (Đề 10)!</span>'}
+      </div>
+    `;
+  } else {
+    banner.classList.add('hidden');
+  }
+
+  // Palette 1..10 for current test
+  document.getElementById('questionPalette').innerHTML = t.questions.map(q => {
+    const key = qKey(t.id, q.localNum);
+    const rec = State.answers[key];
+    const fb = isFeedbackVisible(t.id, q.localNum);
+    let cls = 'q-dot';
+    if (fb && rec) cls += rec.isCorrect ? ' correct' : ' wrong';
+    else if (fb && !rec) cls += ' wrong';
+    else if (rec) cls += ' answered';
+    if (State.flags[key]) cls += ' flagged';
+    const label = q.section === 'wf' ? `WF ${q.localNum}` : `ST ${q.localNum}`;
+    return `<button onclick="jumpToQuestion(${q.localNum})" class="${cls}" title="${label}">${q.localNum}</button>`;
+  }).join('');
+
+  document.getElementById('prevTestBtn').disabled = t.id <= 1;
+  document.getElementById('nextTestBtn').disabled = t.id >= 10;
+  document.getElementById('prevTestBtn').classList.toggle('opacity-40', t.id <= 1);
+  document.getElementById('nextTestBtn').classList.toggle('opacity-40', t.id >= 10);
+}
+
+function renderAll() {
+  renderChrome();
+  renderLeftPane();
+  renderRightPane();
+}
+
+/* =========================================================
+   8. TIMER, RESIZER & EVENT WIRING
+   ========================================================= */
+function startTimer() {
+  clearInterval(timerHandle);
+  State.timerRunning = true;
+  timerHandle = setInterval(() => {
+    if (State.timerSec > 0) {
+      State.timerSec--;
+      const m = String(Math.floor(State.timerSec / 60)).padStart(2, '0');
+      const s = String(State.timerSec % 60).padStart(2, '0');
+      const el = document.getElementById('timerText');
+      if (el) el.textContent = `${m}:${s}`;
+    } else {
+      clearInterval(timerHandle);
+      State.timerRunning = false;
+      finalizeCurrentTest();
+    }
+  }, 1000);
+}
+
+document.getElementById('modeExamBtn').addEventListener('click', () => {
+  State.mode = 'exam';
+  startTimer();
+  SoundFX.click();
+  saveState();
+  renderAll();
+  showToast('⏱ Chế độ Luyện hết đề: Hoàn thành 10 câu rồi bấm NỘP ĐỀ NÀY để chấm!', 'info');
+});
+
+document.getElementById('modePracticeBtn').addEventListener('click', () => {
+  State.mode = 'practice';
+  clearInterval(timerHandle);
+  State.timerRunning = false;
+  SoundFX.click();
+  saveState();
+  renderAll();
+  showToast('✨ Chế độ Luyện & giải thích ngay: Chấm & giải thích tức thì từng câu!', 'ok');
+});
+
+document.getElementById('timerToggleBtn').addEventListener('click', () => {
+  if (State.timerRunning) { clearInterval(timerHandle); State.timerRunning = false; }
+  else startTimer();
+  SoundFX.click();
+  renderChrome();
+});
+
+document.getElementById('soundBtn').addEventListener('click', () => {
+  State.soundEnabled = !State.soundEnabled;
+  if (State.soundEnabled) SoundFX.correct();
+  saveState();
+  renderChrome();
+});
+
+document.getElementById('fontDownBtn').addEventListener('click', () => {
+  State.fontScale = State.fontScale === 'lg' ? 'md' : 'sm';
+  SoundFX.click();
+  saveState();
+  renderChrome();
+});
+document.getElementById('fontUpBtn').addEventListener('click', () => {
+  State.fontScale = State.fontScale === 'sm' ? 'md' : 'lg';
+  SoundFX.click();
+  saveState();
+  renderChrome();
+});
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const t = getCurrentTest();
+  const done = t.questions.filter(q => {
+    const inp = document.getElementById('inp_' + q.localNum);
+    return State.answers[qKey(t.id, q.localNum)] || (inp && inp.value.trim());
+  }).length;
+  openModal(
+    `Nộp bài ${t.title}?`,
+    `Bạn đã điền ${done}/10 câu trong ${t.title}. Sau khi nộp, hệ thống sẽ chấm điểm và mở khóa đáp án + giải thích chi tiết từng câu.`,
+    finalizeCurrentTest
+  );
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  const t = getCurrentTest();
+  openModal(
+    `Làm lại ${t.title} từ đầu?`,
+    `Tất cả câu trả lời và cờ đánh dấu của ${t.title} sẽ được xóa để bạn luyện lại (tiến độ 9 đề còn lại vẫn được giữ nguyên).`,
+    () => {
+      t.questions.forEach(q => {
+        delete State.answers[qKey(t.id, q.localNum)];
+        delete State.flags[qKey(t.id, q.localNum)];
+      });
+      delete State.submittedTests[t.id];
+      State.timerSec = 900;
+      State.activeEvidence = null;
+      clearInterval(timerHandle);
+      State.timerRunning = false;
+      saveState();
+      SoundFX.click();
+      renderAll();
+      showToast(`↺ Đã đặt lại ${t.title}!`, 'info');
+    }
+  );
+});
+
+document.getElementById('modalCancel').addEventListener('click', () => {
+  const m = document.getElementById('confirmModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+});
+
+document.getElementById('prevTestBtn').addEventListener('click', () => {
+  if (State.testId > 1) switchTest(State.testId - 1);
+});
+document.getElementById('nextTestBtn').addEventListener('click', () => {
+  if (State.testId < 10) switchTest(State.testId + 1);
+});
+
+(() => {
+  const resizer = document.getElementById('resizer');
+  const left = document.getElementById('paneLeft');
+  const container = document.getElementById('splitContainer');
+  let dragging = false;
+  resizer.addEventListener('mousedown', () => { dragging = true; resizer.classList.add('dragging'); document.body.style.userSelect = 'none'; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = container.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    if (pct >= 28 && pct <= 68) left.style.width = pct + '%';
+  });
+  window.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    resizer.classList.remove('dragging');
+    document.body.style.userSelect = '';
+  });
+})();
+
+/* =========================================================
+   9. ACCOUNT LOGIN, SWITCH & JSON BACKUP/RESTORE
+   ========================================================= */
+function renderAccountModal() {
+  const curBox = document.getElementById('currentUserBox');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const totalAns = Object.keys(State.answers).length;
+  const totalRight = Object.values(State.answers).filter(x => x.isCorrect).length;
+
+  if (State.currentUser) {
+    curBox.innerHTML = `
+      <div>
+        <div class="font-extrabold text-[#0F3A7D]">Đang đăng nhập: ${escapeHtml(State.currentUser.name)}</div>
+        <div class="text-slate-600">Tiến độ tự động lưu: <b>${totalAns}/100 câu</b> (${totalRight} đúng)</div>
+      </div>
+      <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">Online</span>
+    `;
+    logoutBtn.classList.remove('hidden');
+  } else {
+    curBox.innerHTML = `
+      <div>
+        <div class="font-extrabold text-slate-700">Chế độ Khách (Guest)</div>
+        <div class="text-slate-500">Đăng nhập tên để lưu tiến độ riêng cho cả 10 đề luyện tập.</div>
+      </div>
+    `;
+    logoutBtn.classList.add('hidden');
+  }
+
+  const list = getAccountsList();
+  const sec = document.getElementById('savedUsersSection');
+  const ul = document.getElementById('savedUsersList');
+  if (list.length) {
+    sec.classList.remove('hidden');
+    ul.innerHTML = list.map(u => {
+      const isMe = State.currentUser && State.currentUser.id === u.id;
+      return `
+        <div class="flex items-center justify-between p-2 rounded-xl border ${isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'} text-xs">
+          <div>
+            <div class="font-extrabold text-slate-800">${escapeHtml(u.name)} ${u.pin ? '🔒' : ''}</div>
+            <div class="text-[11px] text-slate-500">Đã làm: ${u.answered || 0}/100 • Đúng: ${u.correct || 0}</div>
+          </div>
+          ${isMe
+            ? '<span class="text-[11px] font-extrabold text-blue-700">Đang chọn</span>'
+            : `<button type="button" onclick="quickSelectAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-[#1A56B0] font-bold text-[#0F3A7D]">Chuyển</button>`
+          }
+        </div>
+      `;
+    }).join('');
+  } else {
+    sec.classList.add('hidden');
+  }
+}
+
+function quickSelectAccount(userId) {
+  const target = getAccountsList().find(u => u.id === userId);
+  if (!target) return;
+  if (target.pin) {
+    document.getElementById('loginNameInput').value = target.name;
+    document.getElementById('loginPinInput').value = '';
+    document.getElementById('loginPinInput').focus();
+    showToast('🔒 Nhập mã PIN của ' + target.name + ' rồi bấm Đăng nhập!', 'info');
+    return;
+  }
+  try { localStorage.setItem(ACTIVE_USER_KEY, target.id); } catch (e) {}
+  loadStateForUser(target);
+  SoundFX.correct();
+  renderAll();
+  closeAccountModal();
+  showToast('👤 Đã chuyển sang tài khoản: ' + target.name, 'ok');
+}
+
+function openAccountModal() {
+  renderAccountModal();
+  const m = document.getElementById('accountModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeAccountModal() {
+  const m = document.getElementById('accountModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+document.getElementById('accountBtn').addEventListener('click', () => { SoundFX.click(); openAccountModal(); });
+document.getElementById('closeAccountModal').addEventListener('click', closeAccountModal);
+document.getElementById('loginSubmitBtn').addEventListener('click', () => {
+  const name = document.getElementById('loginNameInput').value.trim();
+  const pin = document.getElementById('loginPinInput').value.trim();
+  if (!name) { showToast('Vui lòng nhập Họ tên hoặc Mã học sinh!', 'err'); return; }
+  const id = name.toLowerCase().replace(/[^a-z0-9À-ỹ]+/gi, '_');
+  const list = getAccountsList();
+  const existing = list.find(u => u.id === id);
+  if (existing) {
+    if (existing.pin && existing.pin !== pin) {
+      SoundFX.wrong();
+      showToast('❌ Sai mã PIN cho tài khoản "' + existing.name + '"!', 'err');
+      return;
+    }
+    try { localStorage.setItem(ACTIVE_USER_KEY, existing.id); } catch (e) {}
+    loadStateForUser(existing);
+    SoundFX.correct();
+    showToast('👋 Chào mừng quay lại, ' + existing.name + '!', 'ok');
+  } else {
+    const newUser = { id, name, pin, answered: Object.keys(State.answers).length, correct: Object.values(State.answers).filter(x => x.isCorrect).length };
+    list.unshift(newUser);
+    saveAccountsList(list);
+    try { localStorage.setItem(ACTIVE_USER_KEY, newUser.id); } catch (e) {}
+    State.currentUser = newUser;
+    saveState();
+    SoundFX.correct();
+    showToast('🎉 Đã tạo & lưu tiến độ cho ' + name + '!', 'ok');
+  }
+  document.getElementById('loginNameInput').value = '';
+  document.getElementById('loginPinInput').value = '';
+  renderAll();
+  closeAccountModal();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(ACTIVE_USER_KEY); } catch (e) {}
+  loadStateForUser(null);
+  SoundFX.click();
+  renderAll();
+  closeAccountModal();
+  showToast('Đã đăng xuất về chế độ Khách.', 'info');
+});
+
+document.getElementById('exportProgressBtn').addEventListener('click', () => {
+  const payload = {
+    exam: 'english10_units3_5_100q_pack',
+    user: State.currentUser ? State.currentUser.name : 'Guest',
+    exportedAt: new Date().toISOString(),
+    answers: State.answers,
+    flags: State.flags,
+    submittedTests: State.submittedTests
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `english10_10tests_${(State.currentUser?.name || 'guest').replace(/\s+/g, '_')}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  SoundFX.correct();
+  showToast('⬇ Đã tải file sao lưu tiến độ (.json)!', 'ok');
+});
+
+document.getElementById('importProgressBtn').addEventListener('click', () => {
+  document.getElementById('importJsonInput').value = '';
+  document.getElementById('importJsonInput').click();
+});
+document.getElementById('importJsonInput').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && typeof data.answers === 'object') {
+        State.answers = data.answers;
+        State.flags = data.flags || {};
+        State.submittedTests = data.submittedTests || {};
+        saveState();
+        SoundFX.correct();
+        renderAll();
+        closeAccountModal();
+        showToast('⬆ Đã khôi phục tiến độ từ file .JSON!', 'ok');
+      } else {
+        throw new Error('Invalid');
+      }
+    } catch (err) {
+      SoundFX.wrong();
+      showToast('❌ File JSON không hợp lệ!', 'err');
+    }
+  };
+  reader.readAsText(file);
+});
+
+// Boot
+loadState();
+renderAll();
+</script>
+</body>
+</html>
